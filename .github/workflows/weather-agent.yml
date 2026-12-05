@@ -22,6 +22,9 @@ jobs:
   
       - name: Install dependencies
         run: pip install -r requirements.txt
+
+      - name: Install dependencies
+        run: pip install matplotlib pandas
   
       - name: Run weather script
         run: python weather.py
