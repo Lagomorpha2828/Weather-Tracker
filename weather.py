@@ -80,12 +80,14 @@ current_data = get_current_weather(LATITUDE, LONGITUDE)
 current_temp = current_data["current"]["temperature_2m"]
 current_time = current_data["current"]["time"]
 log_file = "daily_log.csv"
-temp_f = round(current_temp * 9 / 5 + 32, 1)
+
+temp_c = current_temp
+temp_f = round(temp_c * 9 / 5 + 32, 1)
 
 log_df = pd.DataFrame({
     "date": [str(today)],
     "time": [current_time],
-    "temperature_2m": [current_temp],
+    "temperature_2m": [temp_c],
     "temp_f": [temp_f]
 })
 
