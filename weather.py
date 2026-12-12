@@ -150,6 +150,7 @@ print(f"Average Low: {historical_df['min_temp'].mean():.1f}°C")
 
 print("\n--- 7-Day Forecast ---")
 print(forecast_df)
+print("Dashboard columns:", historical_df.columns.tolist())
 
 # Save to CSV
 historical_df.to_csv("historical_weather.csv", index=False)
