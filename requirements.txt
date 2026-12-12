@@ -1,6 +1,3 @@
 pandas
 requests
-os
-matplotlib
-datetime
 plotly
