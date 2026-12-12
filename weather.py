@@ -22,7 +22,7 @@ def generate_dashboard(df):
 
     fig.add_scatter(
         x=[df.loc[max_idx, "datetime"]],
-        y=[df.loc[max_idx, "temp_f"]],
+        y=[df.loc[max_idx, "temperature_2m"]],
         mode="markers+text",
         marker=dict(color="red", size=14, symbol="star"),
         text=[f"Max: {round(df.loc[max_idx, 'temperature_2m'], 1)}C"],
@@ -31,7 +31,7 @@ def generate_dashboard(df):
 
     fig.add_scatter(
         x=[df.loc[min_idx, "datetime"]],
-        y=[df.loc[min_idx, "temp_f"]],
+        y=[df.loc[min_idx, "temperature_2m"]],
         mode="markers+text",
         marker=dict(color="royalblue", size=14, symbol="star"),
         text=[f"Min: {round(df.loc[min_idx, 'temperature_2m'], 1)}C"],
