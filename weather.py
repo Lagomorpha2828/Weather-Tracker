@@ -156,4 +156,27 @@ historical_df.to_csv("historical_weather.csv", index=False)
 forecast_df.to_csv("forecast_weather.csv", index=False)
 print("\nData saved to CSV files.")
 print("Dashboard columns:", historical_df.columns.tolist())
-generate_dashboard(historical_df)
+
+
+
+# Load the hourly log for the dashboard
+dashboard_df = pd.read_csv("daily_log.csv", skipinitialspace=True)
+dashboard_df["datetime"] = pd.to_datetime(dashboard_df["time"], errors="coerce")
+
+# Use recorded Fahrenheit values when present
+dashboard_df["temperature_2m"] = pd.to_numeric(
+    dashboard_df["temperature_2m"], errors="coerce"
+)
+
+# Convert older Celsius-only rows to Fahrenheit
+#missing_f = dashboard_df["temperature_2m"].isna()
+#dashboard_df.loc[missing_f, "temperature_2m"] = (
+#    pd.to_numeric(dashboard_df.loc[missing_f, "temperature_2m"], errors="coerce")
+#    * 9 / 5
+#    + 32
+#)
+
+dashboard_df = dashboard_df.dropna(subset=["datetime", "temperature_2m"])
+dashboard_df = dashboard_df.sort_values("datetime")
+
+generate_dashboard(dashboard_df)
