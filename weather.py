@@ -3,6 +3,7 @@ os.environ['MPLBACKEND'] = 'Agg'
 import matplotlib
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
+import plotly.graph_objects as go
 
 import requests
 import pandas as pd
