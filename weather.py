@@ -10,14 +10,14 @@ import pandas as pd
 from datetime import date
 
 def generate_dashboard(df):
-    max_idx = df["temp_f"].idxmax()
-    min_idx = df["temp_f"].idxmin()
+    max_idx = df["temperature_2m"].idxmax()
+    min_idx = df["temperature_2m"].idxmin()
 
     fig = go.Figure()
 
     fig.add_scatter(
-        x=df["datetime"], y=df["temp_f"],
-        mode="lines+markers", name="Temp (F)"
+        x=df["datetime"], y=df["temperature_2m"],
+        mode="lines+markers", name="Temp (C)"
     )
 
     fig.add_scatter(
@@ -25,7 +25,7 @@ def generate_dashboard(df):
         y=[df.loc[max_idx, "temp_f"]],
         mode="markers+text",
         marker=dict(color="red", size=14, symbol="star"),
-        text=[f"Max: {round(df.loc[max_idx, 'temp_f'], 1)}F"],
+        text=[f"Max: {round(df.loc[max_idx, 'temperature_2m'], 1)}C"],
         textposition="top right", name="Max"
     )
 
@@ -34,7 +34,7 @@ def generate_dashboard(df):
         y=[df.loc[min_idx, "temp_f"]],
         mode="markers+text",
         marker=dict(color="royalblue", size=14, symbol="star"),
-        text=[f"Min: {round(df.loc[min_idx, 'temp_f'], 1)}F"],
+        text=[f"Min: {round(df.loc[min_idx, 'temperature_2m'], 1)}C"],
         textposition="bottom right", name="Min"
     )
 
